@@ -51,9 +51,13 @@ test('заготовка: паспорт и сцена создаются, па�
     // то, на чём заготовка роняла проверки
     const text = readFileSync(join(folder, 'index.js'), 'utf8') + readFileSync(join(folder, `${verb}.js`), 'utf8');
     assert.doesNotMatch(text, /['"`]assets\//, 'строка в кавычках с assets/ — assets.test.mjs примет её за путь');
-    const hint = text.match(/drawTopHint\(ctx, '([^']*)'/)?.[1];
-    assert.ok(hint, 'нет подсказки drawTopHint');
-    assert.match(hint, /^[\x20-\x7e]+$/, `в подсказке не ASCII: «${hint}» — check-glyphs не поймёт шрифт`);
+    // подсказка идёт через словарь строк, а не записана в коде (CLAUDE.md)
+    assert.doesNotMatch(text, /drawTopHint\(ctx, ['"`]/, 'подсказка записана строкой в коде, а не через словарь');
+    const key = text.match(/drawTopHint\(ctx, str\('([^']+)'\)/)?.[1];
+    assert.ok(key, 'нет подсказки drawTopHint(ctx, str(...))');
+    const { DICTS } = await import(pathToFileURL(join(dir, 'src/data/strings.js')).href);
+    for (const [lang, dict] of Object.entries(DICTS)) assert.ok(dict[key], `${lang}: нет строки «${key}»`);
+    assert.match(DICTS.en[key], /^[\x20-\x7e]+$/, `в подсказке не ASCII: «${DICTS.en[key]}»`);
     for (const c of text.match(/#[0-9a-fA-F]{6}\b/g) ?? []) assert.equal(c.toUpperCase(), '#111111', `цвет ${c}`);
   } finally {
     rmSync(dir, { recursive: true, force: true });

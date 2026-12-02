@@ -65,6 +65,7 @@ const sceneJs = `// Экран 5 для карты ${cardId} — мини-игр
 import { defineMinigame } from '../../core/minigame.js';
 import { drawTopHint } from '../../core/hints.js';
 import { uiScale } from '../../core/text.js';
+import { t as str } from '../../data/strings.js';
 
 export function create${Verb}Scene({ input, images, goto }) {
   let t = 0;
@@ -88,7 +89,8 @@ export function create${Verb}Scene({ input, images, goto }) {
     draw(ctx, w, h) {
       ctx.fillStyle = '#111111';
       ctx.fillRect(0, 0, w, h);
-      drawTopHint(ctx, '${verb.toUpperCase()}: TAP', { w, t, scale: uiScale(w) });
+      // подсказка — через словарь строк; своя подсказка сцены — новым ключом там же
+      drawTopHint(ctx, str('minigame.tap'), { w, t, scale: uiScale(w) });
     },
   });
 }

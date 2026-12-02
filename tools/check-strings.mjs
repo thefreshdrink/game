@@ -32,7 +32,10 @@ function* jsFiles(dir) {
 const bad = [];
 const used = new Set();
 let calls = 0;
-for (const file of jsFiles(join(root, 'src'))) {
+// заготовка мини-игры тоже зовёт словарь: её шаблон сцены лежит в
+// tools/new-minigame.mjs и проверяется как ещё один файл сцены
+const scaffold = join(root, 'tools/new-minigame.mjs');
+for (const file of [...jsFiles(join(root, 'src')), scaffold]) {
   if (file === stringsFile) continue;
   const text = readFileSync(file, 'utf8');
   // имя, под которым t импортирован в этом файле: `t` или `t as str`
