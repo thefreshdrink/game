@@ -219,8 +219,8 @@ test('портрет больше окна карты 188×212 не пишетс
   const box = (w, h) => Array.from({ length: h }, (_, y) => (y ? 'w'.repeat(w) : 'wk' + 'w'.repeat(w - 2)));
   const wide = box(48, 4); // 48 арт-px → 192 > 188
   const tall = box(2, 54); // 54 арт-px → 216 > 212
-  const fits = box(47, 53); // 47×53 → 188×212, ровно окно
-  const p = project({ 'wide.png': { rows: wide }, 'tall.png': { rows: tall }, 'fits.png': { rows: fits }, 'max.png': { rows: box(46, 52) } });
+  const odd = box(47, 53); // 47×53 добирается до 48×54 → 192×216
+  const p = project({ 'wide.png': { rows: wide }, 'tall.png': { rows: tall }, 'odd.png': { rows: odd }, 'max.png': { rows: box(46, 52) } });
   try {
     for (const f of ['wide.png', 'tall.png']) {
       const r = p.run('hermit', f);
@@ -228,11 +228,12 @@ test('портрет больше окна карты 188×212 не пишетс
       assert.match(r.out, /не влезает в окно 188×212/);
       assert.ok(!existsSync(p.portrait()));
     }
-    // нечётные 47×53 добираются до 48×54 → 192×216: тоже не влезает,
-    // хотя подсказка называет пределом 47×53 (на деле 46×52)
-    let r = p.run('hermit', 'fits.png');
+    // нечётные 47×53 добираются до 48×54 → 192×216: не влезает,
+    // подсказка называет настоящий предел 46×52
+    let r = p.run('hermit', 'odd.png');
     assert.equal(r.status, 1, r.out);
     assert.match(r.out, /192×216 не влезает/);
+    assert.match(r.out, /фигура больше 46×52 арт-px/);
     r = p.run('hermit', 'max.png');
     assert.equal(r.status, 0, r.out);
     assert.match(r.out, /→ 46×52 арт-px → 184×208/);
@@ -274,6 +275,14 @@ test('несколько PNG без --pick — контактный лист, п
     r = p.run('hermit', 'a.png', 'b.png', '--pick', '2');
     assert.equal(r.status, 0, r.out);
     assert.deepEqual(read(p.portrait()).rows, B);
+
+    // номер вне 1..N — понятная ошибка, а не падение Python или молчаливый лист
+    for (const n of ['0', '3', '-1']) {
+      r = p.run('hermit', 'a.png', 'b.png', '--pick', n, '--force');
+      assert.equal(r.status, 2, r.out);
+      assert.match(r.out, /номер от 1 до 2/);
+      assert.doesNotMatch(r.out, /Traceback/);
+    }
   } finally {
     p.done();
   }
