@@ -100,6 +100,15 @@ test('check-colors: несколько цветов в строке — кажд
   assert.match(r.out, summary(2, 4));
 });
 
+test('check-colors: #RGBA — цвет без прозрачности проверяется, слова из букв a–f — нет', () => {
+  // бэклог 98: четырёхзначную запись скрипт раньше не видел вовсе
+  const r = check({ 'src/a.js': "ctx.fillStyle = '#c00a'; const ok = '#0008', w = '#fFf0';\n'#fade'; '#face';\n" });
+  assert.equal(r.status, 1, r.out);
+  assert.match(r.out, /^src\/a\.js:1: #c00a — нет в палитре$/m);
+  assert.doesNotMatch(r.out, /#0008 —|#fFf0 —|#fade|#face/);
+  assert.match(r.out, summary(2, 3));
+});
+
 test('check-colors: якоря и слова с # не считаются цветом', () => {
   // #fade — четыре буквы, #top / #game — не hex
   const r = check({ 'src/a.js': "document.getElementById('game'); location.hash = '#top'; '#game'; '#fade';\n" });

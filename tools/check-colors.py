@@ -1,9 +1,14 @@
 """Цвета в коде — только из палитры (tools/palette.py).
 
 Автоматизирует пункт «grep -n "#" src -r» из проверки перед «готово»
-(CLAUDE.md): ищет hex-цвета (#RGB, #RRGGBB, #RRGGBBAA) и rgb()/rgba()
+(CLAUDE.md): ищет hex-цвета (#RGB, #RGBA, #RRGGBB, #RRGGBBAA) и rgb()/rgba()
 с числами в src/, index.html и public/manifest.webmanifest. Цвет вне
 ALLOWED — строка с файлом и номером, выход с кодом 1.
+
+#RGBA (четыре знака) считается цветом, только если в нём есть цифра:
+слова из одних букв a–f (#fade, #face, #cafe) — это якоря и id, а не
+цвета. Цвет вроде #ffff или #eeee из одних букв так пропустится — в CSS
+и canvas его лучше писать шестью знаками.
 
 rgb() со вставкой `${…}` не проверяется: такой цвет вычисляется из
 пикселей ассета, а ассеты проверяет check-asset.py.
@@ -21,12 +26,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ['index.html', 'public/manifest.webmanifest']
 EXTS = ('.js', '.mjs', '.css', '.html')
 
-HEX = re.compile(r'#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b')
+HEX = re.compile(r'#([0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|(?=[A-Fa-f]*\d)[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})\b')
 RGB = re.compile(r'rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)')
 
 
 def parse_hex(h):
-    if len(h) == 3:
+    if len(h) in (3, 4):
         h = ''.join(c * 2 for c in h)
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
