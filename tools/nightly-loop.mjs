@@ -54,7 +54,10 @@ async function run(browser, card, [W, H], lang = 'en') {
   page.on('requestfailed', (r) => badReq.push(`${r.url()} ${r.failure()?.errorText}`));
   page.on('response', (r) => { if (r.status() >= 400) badReq.push(`${r.status()} ${r.url()}`); });
   const t0 = Date.now();
-  const snap = setInterval(async () => { try { log.push('~' + ((Date.now()-t0)/1000).toFixed(0) + 's ' + JSON.stringify(await page.evaluate(() => [window.gameCurrentScene?.(), window.gameLeapProbe?.()]))); } catch {} }, 15000);
+  // Снимок раз в 15 с: сцена, а на «Leap» ещё и состояние Шута. Пробу Шут
+  // вешает на window при сборке сцен, поэтому вне «Leap» она отдаёт пустое
+  // «walk, idx 0» — его не пишем, чтобы лог не путал.
+  const snap = setInterval(async () => { try { log.push('~' + ((Date.now()-t0)/1000).toFixed(0) + 's ' + JSON.stringify(await page.evaluate(() => { const s = window.gameCurrentScene?.(); return s === 'leap' ? [s, window.gameLeapProbe?.()] : [s]; }))); } catch {} }, 15000);
   await page.goto(`${BASE}?card=${card}${lang === 'en' ? '' : `&lang=${lang}`}`);
   const scene = () => page.evaluate(() => window.gameCurrentScene?.());
   const rect = await page.evaluate(() => { const r = document.getElementById('game').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
