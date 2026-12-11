@@ -42,3 +42,17 @@ test('документы корня из CLAUDE.md названы в карте'
   assert.ok(spec, 'BUILD-SPEC в корне');
   assert.ok(map.includes(spec), spec);
 });
+
+// Число открытых вопросов в карте (бэклог 101). 10.12 в карте стояло
+// «15 пунктов» при 13 на деле — правили руками. Открытые — разделы A и B
+// `open-questions.md` (C — сознательно отложено), пункт — строка вида
+// `**A1. …**`.
+test('число открытых вопросов в карте совпадает с open-questions.md', () => {
+  const oq = readFileSync(join(docs, 'open-questions.md'), 'utf8');
+  const open = oq.split(/^## C\./m)[0];
+  const n = (open.match(/^\*\*[AB]\d+\./gm) || []).length;
+  const row = map.split('\n').find((l) => l.includes('`docs/open-questions.md`') && /\d+ пункт/.test(l));
+  assert.ok(row, 'в карте нет строки open-questions.md с числом пунктов');
+  const said = Number(row.match(/(\d+) пункт/)[1]);
+  assert.equal(said, n, `в карте ${said} пунктов, в open-questions.md ${n} (разделы A и B)`);
+});
