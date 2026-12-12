@@ -116,6 +116,49 @@ test('check-colors: якоря и слова с # не считаются цве
   assert.match(r.out, summary(0, 0));
 });
 
+test('check-colors: rgb() через пробел проверяется, как через запятую', () => {
+  const r = check({
+    'src/a.js': "a = 'rgb(17 17 17)'; b = 'rgba(235 163 49 / 0.5)';\nc = 'rgb(219 83 253)';\n",
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^src\/a\.js:2: rgb\(219 83 253\) — нет в палитре$/m);
+  assert.match(r.out, summary(2, 3));
+});
+
+test('check-colors: hsl() переводится в RGB и сверяется с палитрой', () => {
+  const r = check({
+    // hsl(0 0% 7%) ≈ #121212 — мимо #111111; hsl(0, 0%, 100%) = #FFFFFF; hsl(0deg 100% 40%) = #CC0000
+    'src/a.js': "a = 'hsl(0, 0%, 100%)';\nb = 'hsla(0deg 100% 40% / 1)';\nc = 'hsl(0 0% 0%)';\n",
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^src\/a\.js:2: hsla\(0deg 100% 40%\) — нет в палитре$/m);
+  assert.match(r.out, summary(2, 3));
+});
+
+test('check-colors: цвет словом в canvas, CSS и манифесте — проверяется; black и white в палитре', () => {
+  const r = check({
+    'src/a.js': "ctx.fillStyle = 'black';\nctx.strokeStyle = \"orange\";\ng.addColorStop(0.5, 'red');\nctx.shadowColor = 'white';\n",
+    'src/b.css': 'p { color: purple; background: transparent; fill: currentColor }\n',
+    'index.html': '<meta name="theme-color" content="gold">\n<style>a { color: var(--x); background-color: white !important; }</style>\n',
+    'public/manifest.webmanifest': '{ "theme_color": "navy" }\n',
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.out, /^src\/a\.js:2: orange — нет в палитре$/m);
+  assert.match(r.out, /^src\/a\.js:3: red — нет в палитре$/m);
+  assert.match(r.out, /^src\/b\.css:1: purple — нет в палитре$/m);
+  assert.match(r.out, /^index\.html:1: gold — нет в палитре$/m);
+  assert.match(r.out, /^public\/manifest\.webmanifest:1: navy — нет в палитре$/m);
+  assert.match(r.out, summary(3, 8));
+});
+
+test('check-colors: слово вне места цвета (имя бруска, ключ, текст) не считается', () => {
+  const r = check({
+    'src/a.js': "const TONES = ['gold', 'black', 'red'];\nconst kind = 'orange';\nlabel('color: red');\nctx.fillStyle = TONES[0];\n",
+  });
+  assert.equal(r.status, 0, r.out + r.err);
+  assert.match(r.out, summary(0, 0));
+});
+
 test('check-colors: смотрит вложенные папки src/, .js .mjs .css .html', () => {
   const r = check({
     'src/minigames/x/deep/scene.js': "'#123456'\n",
