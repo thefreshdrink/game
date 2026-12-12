@@ -157,15 +157,20 @@ def main():
     if not (a.id and a.src):
         ap.error('нужны id карты и хотя бы один PNG')
 
-    if len(a.src) > 1 and not a.pick:
+    if a.pick is not None and not 1 <= a.pick <= len(a.src):
+        ap.error(f'--pick {a.pick}: файлов {len(a.src)}, номер от 1 до {len(a.src)}')
+
+    if len(a.src) > 1 and a.pick is None:
         sheet = contact_sheet(a.id, [portrait(p, a) for p in a.src])
         print(f'лист: {os.path.relpath(sheet, ROOT)}\nвыбор: та же команда с --pick N')
         return 0
     src = a.src[(a.pick or 1) - 1]
     out = portrait(src, a)
     if out.width > WINDOW[0] or out.height > WINDOW[1]:
+        # стороны в арт-px чётные (шаг 5), поэтому предел — чётный пол окна
+        lim_w, lim_h = (WINDOW[0] // GRAIN) & ~1, (WINDOW[1] // GRAIN) & ~1
         print(f'✗ {out.width}×{out.height} не влезает в окно {WINDOW[0]}×{WINDOW[1]} — '
-              f'фигура больше {WINDOW[0] // GRAIN}×{WINDOW[1] // GRAIN} арт-px, нужен холст меньше')
+              f'фигура больше {lim_w}×{lim_h} арт-px, нужен холст меньше')
         return 1
     dst = os.path.join(ROOT, 'public', 'assets', 'card', f'{a.id}_on_the_card.png')
     if os.path.exists(dst) and not a.force:

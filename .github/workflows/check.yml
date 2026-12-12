@@ -21,7 +21,7 @@ jobs:
       # Сборка проверяет картинки (tools/check-asset.py) — нужен Pillow,
       # и буквы в шрифтах (tools/check-glyphs.py) — нужен fontTools. Ставится
       # до тестов: tests/check-glyphs.test.mjs запускает check-glyphs.py.
-      - run: python3 -m pip install --quiet pillow fonttools
+      - run: python3 -m pip install --quiet -r requirements.txt
       # Тесты логики без браузера (tests/*.test.mjs, node:test).
       - run: npm test
       - run: npm run build

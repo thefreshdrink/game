@@ -27,7 +27,7 @@ jobs:
       - run: npm ci
       # Сборка проверяет картинки (tools/check-asset.py) — нужен Pillow,
       # и буквы в шрифтах (tools/check-glyphs.py) — нужен fontTools.
-      - run: python3 -m pip install --quiet pillow fonttools
+      - run: python3 -m pip install --quiet -r requirements.txt
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
