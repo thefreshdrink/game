@@ -72,5 +72,5 @@ ONE MORE QUESTION → снова вопрос. Гоняла все три кар
 - **Задание смены устарело:** «сейчас fool и tower» — своя сцена есть и у
   Императрицы.
 - **Расхождение веток:** в среде смены назначена ветка
-  `claude/beautiful-hawking-ktizzj`, а задание велит `agent/daily`.
+  `claude/beautiful-hawking-yewg39`, а задание велит `agent/daily`.
   Работала в `agent/daily`, как в задании.
