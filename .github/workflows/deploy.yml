@@ -28,6 +28,9 @@ jobs:
       # Сборка проверяет картинки (tools/check-asset.py) — нужен Pillow,
       # и буквы в шрифтах (tools/check-glyphs.py) — нужен fontTools.
       - run: python3 -m pip install --quiet -r requirements.txt
+      # Те же тесты, что в check.yml: прямой пуш в main минует pull request,
+      # и без этой строки упавший тест уехал бы на сайт.
+      - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
