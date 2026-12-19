@@ -97,3 +97,42 @@ test('check-size: настоящий проект — скрипт отраба�
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout + r.stderr, /^check-size: /);
 });
+
+// Строка CLAUDE.md про размер модулей (бэклог 102). Там вписано руками:
+// «Сейчас за границей никого; ближе всех `fool/fallScene.js` (382)». Число
+// и имя расходятся с делом, как только кто-то правит самый длинный файл, —
+// как число вопросов в карте документов (бэклог 101). Тест считает строки
+// так же, как check-size, по src/ и tools/ (.js/.mjs) и сверяет: за
+// границей 400 никого (если CLAUDE.md так говорит), названный файл —
+// самый длинный, и число строк у него то же.
+test('CLAUDE.md верно называет самый длинный модуль', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { relative } = await import('node:path');
+  const claude = readFileSync(join(root, 'CLAUDE.md'), 'utf8').replace(/\s+/g, ' ');
+  const m = claude.match(/ближе всех `([^`]+)` \((\d+)\)/);
+  assert.ok(m, 'в CLAUDE.md нет «ближе всех `файл` (число)»');
+  const [, name, said] = m;
+
+  const sizes = [];
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.m?js$/.test(e.name)) {
+        const t = readFileSync(p, 'utf8');
+        sizes.push([relative(root, p), t.split('\n').length - (t.endsWith('\n') ? 1 : 0)]);
+      }
+    }
+  };
+  walk(join(root, 'src'));
+  walk(join(root, 'tools'));
+  sizes.sort((a, b) => b[1] - a[1]);
+
+  if (claude.includes('за границей никого')) {
+    const over = sizes.filter(([, n]) => n > 400).map(([f, n]) => `${f} (${n})`);
+    assert.deepEqual(over, [], 'CLAUDE.md говорит «за границей никого»');
+  }
+  const [top, n] = sizes.find(([, k]) => k <= 400);
+  assert.ok(top.endsWith(name), `CLAUDE.md называет ${name}, самый длинный — ${top} (${n})`);
+  assert.equal(Number(said), n, `у ${top} в CLAUDE.md ${said} строк, на деле ${n}`);
+});
