@@ -1556,3 +1556,16 @@
   испортила `pixel-grid.py` и `check-size.mjs` — тест падает и называет
   файл. Проверено: `npm test` 551 из 551, 2 todo; `npm ci` и `npm run
   build` чисто. Код игры не менялся, петлю в браузере не гоняла.
+- [x] 108. Файл палитры для редакторов из `tools/palette.py`. Взято
+  утренней сменой 2026-12-22 (бэклог пуст; висело в ночных отчётах:
+  `tarot-journey.hex` нет в репозитории). `docs/design-system.md` и
+  `docs/pixel-assets-howto.md` велели импортировать архивный
+  `../design-system/tarot-journey.hex`, а по решению 2026-10-15 палитру
+  выдаёт `palette.py`. Теперь `python3 tools/palette.py --hexfile out.hex`
+  (Aseprite / Lospec) и `--gpl out.gpl` (Pixelorama / GIMP) пишут файл
+  палитры — только канон, 14 цветов, без исключений камня. Оба документа
+  называют команду. Тест `tests/palette-files.test.mjs` (3 теста). Не
+  трогала: строку в CLAUDE.md («`tarot-journey.hex`» в скобках у таблицы)
+  и `BUILD-SPEC-07.md` — это правила и спека, ждут Алисы. Проверено:
+  `npm test` 552 из 552, 2 todo; `npm ci` и `npm run build` чисто. Код
+  игры не менялся, петлю в браузере не гоняла.
