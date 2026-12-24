@@ -99,12 +99,34 @@
 Контактный лист: вариант крупно + он же в сборке (на лице карты, в кладке
 3–5 рядов, на сцене). Выбор — номером, один раз.
 
+## 5a. Из чего собирается описание портрета
+
+Порядок частей (для `create_character_state` от Шута):
+
+1. **Кто вместо Шута:** «Replace the wanderer with the tarot …».
+2. **Стиль, дословно:** «Keep the source drawing style exactly: mostly dark
+   body, crisp off-white outline, soft mid-grey shading inside the shapes, not
+   flat white». [проверено: Маг, Колесо, 12.09]
+3. **Пропорции** (решение 24.12: идеал — Императрица, можно мультяшнее, если
+   просит образ): «slightly cartoonish proportions: head a little larger than
+   life, clear readable face». Мультяшнее, как Маг: «big head, small body,
+   clear face with visible eyes». [гипотеза: формулировки не пробовались]
+4. **Поза и один предмет**, опора — только если без неё карту не узнать
+   (решение 24.12; исключения для сложных
+   карт — от Алисы). Предмет — «clearly separated against the empty background».
+5. **Ракурс через анатомию**, если нужен профиль.
+6. **Акцент:** «Exactly one small warm orange accent in the whole image: …».
+7. **Чего нет:** «No dog, no walking stick, no bindle, no hat».
+
 ## 6. Портрет новой карты по шагам
 
 1. Черновик композиции: pixflux 42×46 с полосой палитры — 1 генерация за
    заход, сколько нужно.
-2. Финал: `create_character_state` от Шута с описанием композиции черновика,
+2. **Проба (решение Алисы 30.10):** на следующей новой карте рядом с
+   финалом сделать вариант по образцу Шута — v3 или `style_character_id`,
+   2–9 генераций — и показать оба на лице карты.
+3. Финал: `create_character_state` от Шута с описанием композиции черновика,
    10–25 генераций, только после «да».
-3. Скачать PNG, затем `python3 tools/new-card.py <id> скачанный.png` —
+4. Скачать PNG, затем `python3 tools/new-card.py <id> скачанный.png` —
    файл ложится в `public/assets/card/<id>_on_the_card.png`, проверка пройдена.
-4. Запись в `cards.js` (тексты пишет Алиса) и строка в `ASSETS.md`.
+5. Запись в `cards.js` (тексты пишет Алиса) и строка в `ASSETS.md`.
