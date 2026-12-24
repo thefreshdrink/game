@@ -39,6 +39,8 @@ const EN = {
   'empress.plant': 'DRAG TO PLANT',
   'empress.touch': 'TOUCH THE EMPRESS',
   'empress.hold': 'HOLD THE BUD',
+  // заготовка новой мини-игры (tools/new-minigame.mjs), пока сцены нет
+  'minigame.tap': 'TAP',
 
   // экран 6 (prediction.js)
   'prediction.again': 'ONE MORE QUESTION',
@@ -63,6 +65,7 @@ const RU = {
   'empress.plant': 'ТЯНИ, ЧТОБЫ ПОСАДИТЬ',
   'empress.touch': 'КОСНИСЬ ИМПЕРАТРИЦЫ',
   'empress.hold': 'ДЕРЖИ БУТОН',
+  'minigame.tap': 'НАЖМИ',
   'prediction.again': 'ЕЩЁ ВОПРОС',
   'prediction.share': 'ПОДЕЛИТЬСЯ',
 };
@@ -84,6 +87,7 @@ const UK = {
   'empress.plant': 'ТЯГНИ, ЩОБ ПОСАДИТИ',
   'empress.touch': 'ТОРКНИСЬ ІМПЕРАТРИЦІ',
   'empress.hold': 'ТРИМАЙ БУТОН',
+  'minigame.tap': 'ТОРКНИСЬ',
   'prediction.again': 'ЩЕ ПИТАННЯ',
   'prediction.share': 'ПОДІЛИТИСЯ',
 };
@@ -105,6 +109,7 @@ const ES = {
   'empress.plant': 'ARRASTRA PARA SEMBRAR',
   'empress.touch': 'TOCA A LA EMPERATRIZ',
   'empress.hold': 'MANTÉN EL BROTE',
+  'minigame.tap': 'TOCA',
   'prediction.again': 'OTRA PREGUNTA',
   'prediction.share': 'COMPARTIR',
 };
@@ -126,11 +131,13 @@ const PT = {
   'empress.plant': 'ARRASTE PARA PLANTAR',
   'empress.touch': 'TOQUE A IMPERATRIZ',
   'empress.hold': 'SEGURE O BOTÃO',
+  'minigame.tap': 'TOQUE',
   'prediction.again': 'MAIS UMA PERGUNTA',
   'prediction.share': 'COMPARTILHAR',
 };
 
-const DICTS = { en: EN, ru: RU, uk: UK, es: ES, pt: PT };
+// словари по языкам; экспорт — для проверки сборки (tools/check-strings.mjs)
+export const DICTS = { en: EN, ru: RU, uk: UK, es: ES, pt: PT };
 /** Порядок в строке языков на экране 1. Подпись — код языка заглавными. */
 export const LANGS = ['en', 'ru', 'uk', 'es', 'pt'];
 const STORE_KEY = 'tj.lang';

@@ -100,7 +100,10 @@ function buildManifest() {
 const FONTS = ['16px Kingdom', '16px Alagard', '500 16px Alagard', '16px "Pixelify Sans"', '700 16px "Pixelify Sans"'];
 const loadFonts = () => Promise.all(FONTS.map((f) => document.fonts.load(f)));
 
-Promise.all([loadSprites(buildManifest()), loadFonts()]).then(([images]) => {
+// Список собирается внутри цепочки: занятый ключ бросает ошибку, и она
+// должна попасть в .catch ниже (сцена загрузки покажет причину), а не
+// вылететь при импорте модуля мимо неё.
+Promise.resolve().then(() => Promise.all([loadSprites(buildManifest()), loadFonts()])).then(([images]) => {
   Object.values(MINIGAMES).forEach((m) => m.prepare?.(images));
   const deps = { input, images, goto };
   registerScene('question', createQuestionScreen(deps));

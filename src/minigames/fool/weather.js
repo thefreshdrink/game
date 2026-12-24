@@ -25,7 +25,7 @@ export function drawDrizzle(ctx, w, h, t, camX) {
   // 29.09), а полупрозрачный даёт цвет вне палитры. Штрих — ячейками 2×2.
   ctx.fillStyle = '#4A4A4A';
   const span = h + 40;
-  const wind = 2; // наклон штриха, px вправо на каждый px вниз... мягко
+  const wind = 2; // наклон штриха: px вниз на каждый px вправо (1 вправо на 2 вниз), мягко
   for (const d of DRIZZLE) {
     let y = (d.y * span + t * 260 * d.v) % span - 20;
     let x = (d.x * w - camX * 0.06 + t * 24) % w;

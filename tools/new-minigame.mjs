@@ -43,8 +43,10 @@ import { create${Verb}Scene } from './${verb}.js';
 export default {
   verb: '${verb}',
 
-  // { ключ: 'assets/${cardId}/файл.png' } — картинки сцены; ключи не должны
-  // совпадать с чужими (main.js откажет при загрузке).
+  // { ключ: путь } — картинки сцены, пути вида assets/${cardId}/<файл>.png
+  // (в кавычках сюда пишем только существующие: tests/assets.test.mjs
+  // проверяет каждую такую строку в кавычках); ключи не должны совпадать с
+  // чужими (main.js откажет при загрузке).
   assets: {},
 
   // prepare(images) { … } — нарезка лент после загрузки, если нужна.
@@ -63,6 +65,7 @@ const sceneJs = `// Экран 5 для карты ${cardId} — мини-игр
 import { defineMinigame } from '../../core/minigame.js';
 import { drawTopHint } from '../../core/hints.js';
 import { uiScale } from '../../core/text.js';
+import { t as str } from '../../data/strings.js';
 
 export function create${Verb}Scene({ input, images, goto }) {
   let t = 0;
@@ -86,7 +89,8 @@ export function create${Verb}Scene({ input, images, goto }) {
     draw(ctx, w, h) {
       ctx.fillStyle = '#111111';
       ctx.fillRect(0, 0, w, h);
-      drawTopHint(ctx, '${verb.toUpperCase()} — TAP', { w, t, scale: uiScale(w) });
+      // подсказка — через словарь строк; своя подсказка сцены — новым ключом там же
+      drawTopHint(ctx, str('minigame.tap'), { w, t, scale: uiScale(w) });
     },
   });
 }
