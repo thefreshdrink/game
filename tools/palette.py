@@ -47,6 +47,25 @@ def strip(path, cell=4):
     im.save(path)
 
 
+def hexfile(path):
+    """Файл палитры для Aseprite / Lospec: по цвету на строку, без решётки.
+
+    Только канон, без исключений камня: исключения разрешены в двух
+    тайлсетах, а не везде. Вместо архивного `tarot-journey.hex`.
+    """
+    with open(path, 'w', encoding='utf-8') as f:
+        for c in sorted(CANON):
+            f.write('%02x%02x%02x\n' % c)
+
+
+def gpl(path):
+    """Файл палитры для Pixelorama / GIMP (GIMP Palette), только канон."""
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('GIMP Palette\nName: Tarot Journey\nColumns: 0\n#\n')
+        for c in sorted(CANON):
+            f.write('%3d %3d %3d\t#%02X%02X%02X\n' % (c + c))
+
+
 if __name__ == '__main__':
     import sys
     if sys.argv[1:2] == ['--strip'] and len(sys.argv) == 3:
@@ -54,6 +73,13 @@ if __name__ == '__main__':
         print('записана полоса', len(CANON), 'цветов:', sys.argv[2])
     elif sys.argv[1:] == ['--hex']:
         print(' '.join('#%02X%02X%02X' % c for c in sorted(CANON)))
+    elif sys.argv[1:2] == ['--hexfile'] and len(sys.argv) == 3:
+        hexfile(sys.argv[2])
+        print('записана палитра', len(CANON), 'цветов:', sys.argv[2])
+    elif sys.argv[1:2] == ['--gpl'] and len(sys.argv) == 3:
+        gpl(sys.argv[2])
+        print('записана палитра', len(CANON), 'цветов:', sys.argv[2])
     else:
-        print('python3 tools/palette.py --strip out.png | --hex')
+        print('python3 tools/palette.py --strip out.png | --hex | '
+              '--hexfile out.hex | --gpl out.gpl')
         sys.exit(2)

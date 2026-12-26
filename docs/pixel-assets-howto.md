@@ -66,7 +66,7 @@
 | `art-source/` | исходники и черновики, в игру не идут |
 | `ASSETS.md` | таблица: файл, размер, масштаб, где используется |
 | `tools/*.py` | скрипты приведения к канону и проверки |
-| `../design-system/tarot-journey.hex` | палитра для Aseprite / Pixelorama |
+| `tools/palette.py` | палитра: `--hexfile out.hex` для Aseprite, `--gpl out.gpl` для Pixelorama |
 
 Чтобы новый файл появился в игре, мало положить PNG — нужна строка в
 `IMAGE_MANIFEST`. Без неё картинка просто не загрузится.
@@ -122,8 +122,9 @@ python3 tools/iso-block.py --unit 16 --tone -1 исходник.png public/asset
 Подходит Aseprite или бесплатная Pixelorama.
 
 1. Откройте PNG из `public/assets/…`.
-2. Импортируйте палитру `../design-system/tarot-journey.hex` — тогда мимо
-   цветов игры не промахнётесь.
+2. Импортируйте палитру — тогда мимо цветов игры не промахнётесь. Файл
+   соберите командой `python3 tools/palette.py --hexfile tarot-journey.hex`
+   (Aseprite) или `--gpl tarot-journey.gpl` (Pixelorama).
 3. Рисуйте **карандашом, не кистью**: никакого сглаживания, никакой
    прозрачности между 0 и 100 %.
 4. Сохраняйте в тот же файл, размер не меняйте.
