@@ -32,7 +32,11 @@ ROLES в core/text.js) или `.font = '…'` / `.font = КОНСТАНТА`. Э
 """
 import json, pathlib, re, subprocess, sys
 
-from fontTools.ttLib import TTFont
+try:
+    from fontTools.ttLib import TTFont
+except ModuleNotFoundError:
+    # без пакета — одна понятная строка вместо трассировки (бэклог 95)
+    sys.exit("check-glyphs: нет пакета fontTools — поставь: python3 -m pip install fonttools")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "public" / "assets"

@@ -1,0 +1,6 @@
+# Python-пакеты, без которых не проходит `npm run build` и `npm test`.
+# Ставить одной командой: python3 -m pip install -r requirements.txt
+# Pillow — tools/check-asset.py (проверка картинок) и арт-скрипты в tools/.
+# fontTools — tools/check-glyphs.py (буквы в шрифтах) и tools/subset-kingdom.py.
+pillow
+fonttools

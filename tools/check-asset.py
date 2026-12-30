@@ -30,7 +30,12 @@
 """
 import os
 import sys
-from PIL import Image
+
+try:
+    from PIL import Image
+except ModuleNotFoundError:
+    # без пакета — одна понятная строка вместо трассировки (бэклог 95)
+    sys.exit("check-asset: нет пакета Pillow — поставь: python3 -m pip install pillow")
 
 from palette import ALLOWED as PALETTE  # единая палитра, tools/palette.py
 

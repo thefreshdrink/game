@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "TAROT JOURNEY — a meditative web ritual. MVP vertical slice: The Fool.",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite --host",
     "build": "python3 tools/check-asset.py --all && python3 tools/check-colors.py && node tools/check-bank.mjs && node tools/check-strings.mjs && python3 tools/check-glyphs.py && node tools/check-size.mjs && vite build",

@@ -6,8 +6,12 @@
 Файлы рядом:
 
 - `style-sheet.png` — спека одной картинкой, можно держать открытой в соседнем окне
-- `tarot-journey.gpl` — палитра для Pixelorama / GIMP (Import Palette)
-- `tarot-journey.hex` — та же палитра для Aseprite / Lospec
+- палитра для Pixelorama / GIMP (Import Palette) —
+  `python3 tools/palette.py --gpl tarot-journey.gpl`
+- та же палитра для Aseprite / Lospec —
+  `python3 tools/palette.py --hexfile tarot-journey.hex`
+  (файлы собираются из `tools/palette.py`, только канон без исключений
+  камня; архивные копии выше по папкам устарели, решение 2026-10-15)
 
 ---
 
