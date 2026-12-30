@@ -1,6 +1,6 @@
-// Палитра в CLAUDE.md и в tools/palette.py — одна и та же (бэклог 104).
+// Палитра в .claude/rules/art.md и в tools/palette.py — одна и та же (бэклог 104).
 //
-// Канон палитры — таблица в разделе «Визуал» CLAUDE.md. Проверки сборки
+// Канон палитры — таблица в разделе «Визуал» .claude/rules/art.md. Проверки сборки
 // (check-colors, check-asset, iso-block, new-card) берут цвета не из неё, а
 // из `tools/palette.py` — «если таблица меняется, правится этот файл». Если
 // поправить одно и забыть другое, сборка начнёт пропускать цвет, которого в
@@ -21,9 +21,9 @@ const PY = process.env.PYTHON || 'python3';
 
 // Раздел «## Визуал» до следующего заголовка второго уровня.
 function visualSection() {
-  const text = readFileSync(join(root, 'CLAUDE.md'), 'utf8');
+  const text = readFileSync(join(root, '.claude/rules/art.md'), 'utf8');
   const start = text.indexOf('\n## Визуал');
-  assert.ok(start >= 0, 'в CLAUDE.md нет раздела «## Визуал»');
+  assert.ok(start >= 0, 'в .claude/rules/art.md нет раздела «## Визуал»');
   const end = text.indexOf('\n## ', start + 1);
   return text.slice(start, end < 0 ? undefined : end);
 }
@@ -50,7 +50,7 @@ function palettePy() {
 
 const sorted = (xs) => [...new Set(xs)].sort();
 
-test('таблица палитры в CLAUDE.md = канон tools/palette.py', () => {
+test('таблица палитры в правилах графики = канон tools/palette.py', () => {
   const rows = visualSection().split('\n').filter((l) => l.startsWith('|') && !/^\|\s*-/.test(l));
   // Строка заголовка «| роль | hex |» цветов не содержит — отфильтруется сама.
   const table = sorted(rows.flatMap((l) => {
@@ -61,7 +61,7 @@ test('таблица палитры в CLAUDE.md = канон tools/palette.py',
   assert.deepEqual(table, palettePy().canon);
 });
 
-test('исключения из текста CLAUDE.md = исключения tools/palette.py', () => {
+test('исключения из текста правил графики = исключения tools/palette.py', () => {
   // Абзацы «Исключение, принятое сознательно: … несёт `#232323` и `#A0A0A0`
   // … `#232323` разрешён и в кладке Башни». Золото Башни (#B07A1C) — тоже
   // «исключение», но оно уже в таблице, то есть в каноне. Абзац про
